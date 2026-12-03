@@ -60,6 +60,25 @@ export class AuthService implements OnModuleInit {
         loyaltyPoints: 10000,
       });
       this.logger.log(`[AuthService] Seeded default administrator account: ${adminEmail}`);
+    } else {
+      const emailChanged = existingAdmin.email !== adminEmail;
+      const passwordMatches = await bcrypt.compare(
+        adminPassword,
+        existingAdmin.password,
+      );
+
+      if (emailChanged || !passwordMatches || existingAdmin.role !== 'admin') {
+        existingAdmin.email = adminEmail;
+        if (!passwordMatches) {
+          existingAdmin.password = await bcrypt.hash(adminPassword, 10);
+        }
+        existingAdmin.role = 'admin';
+        existingAdmin.status = 'Active';
+        await existingAdmin.save();
+        this.logger.log(
+          `[AuthService] Synchronized administrator credentials from .env for: ${adminEmail}`,
+        );
+      }
     }
   }
 
