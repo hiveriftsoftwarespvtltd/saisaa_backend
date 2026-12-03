@@ -50,14 +50,7 @@ export class CategoriesService implements OnModuleInit {
           image: '/images/11_category_kurtis.jpg',
           status: 'Active',
           productsCount: 68,
-          subCategories: [
-            'Jamdani',
-            'Banarasi silk',
-            'Kanjivaram silk',
-            'Pure cotton',
-            'Muslin silk',
-            'Linen fabric',
-          ],
+          subCategories: [],
         },
         {
           name: 'Sarees',
@@ -67,12 +60,7 @@ export class CategoriesService implements OnModuleInit {
           image: '/images/12_category_sarees.jpg',
           status: 'Active',
           productsCount: 46,
-          subCategories: [
-            'Cotton sarees',
-            'Chiffon sarees',
-            'Silk sarees',
-            'Kota sarees',
-          ],
+          subCategories: [],
         },
       ];
       await this.categoryModel.insertMany(defaults);
