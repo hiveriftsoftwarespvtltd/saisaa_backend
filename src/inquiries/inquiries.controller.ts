@@ -30,7 +30,7 @@ export class InquiriesController {
    */
   @Public()
   @Post()
-  @ResponseMessage('Your royal consultation request has been received. Our concierge will contact you shortly.')
+  @ResponseMessage('Thank you! Your message has been received. Our team will contact you soon.')
   async create(@Body() createInquiryDto: CreateInquiryDto) {
     return this.inquiriesService.create(createInquiryDto);
   }

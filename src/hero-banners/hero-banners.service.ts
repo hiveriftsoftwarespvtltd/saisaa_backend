@@ -124,10 +124,10 @@ const DEFAULT_PAGE_HEROES: Array<{
     routePath: '/contact',
     image: '/images/hero/hero-slide-2.jpg',
     mobileImage: '',
-    eyebrow: 'ROYAL CONCIERGE',
-    title: 'Flagship Couture Studio',
+    eyebrow: 'GET IN TOUCH',
+    title: 'Contact Us',
     subtitle:
-      'Book a private styling consultation, inquire about bespoke bridal trousseau sets, or consult our master couturiers.',
+      'We are happy to help you. Reach out to us for order support, custom sizing, or any questions about our collection.',
     ctaText: '',
     ctaLink: '/contact',
     titleStyle: 'serif',
